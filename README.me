@@ -1,0 +1,52 @@
+# Analysis Questions
+**Comparing performance**
+In the Iris dataset experiment, the majority voting classifier performed better than individual classifiers that ensemble it in terms of ROC AUC and accuracy. This is because an ensemble combines the strength of the diffent models.
+
+**Why Ensemble Perform Better**
+By aggregating predictions, random errors from the classifiers cancel out. It also reduces variance without increasing bias. Ensemble perform better because the different algorithms capture different patterns in data.
+
+**Cases were it might perform worse**
+When the base classifiers are highly correlated, or when they make the same error, the ensemble might not add value.
+If we choose poor base models, the ensemble can add on errors.
+It can underperform on very small datasets due to overfitting or lack of diversity.
+
+## AdaBoost Insights
+**How learning rate parameter affect AdaBoost performance and convergence.
+- A small learning rate slows down learning and requires more estimators to converge, but often generalize better.
+- A large learning rate speeds up convergence but risks overfitting.
+
+**Why test error increases after many iterations**
+- Training error decreases steadily with iterations.
+- Test error may increase after many iterations due to overfitting as the model becomes too specialized. 
+
+**What makes What makes decision stumps good base estimators for AdaBoost**
+- Stumps are weak learners that AdaBoost can iteratively improve.
+- They are simple and fast, and AdaBoost’s reweighting scheme makes them powerful in combination.
+
+## Comparative Performance
+**Best Ensemble on Iris Dataset**  
+- Random Forest often performed the best due to its balance of bias and variance, handling of feature randomness, and built-in averaging.  
+- Bagging and AdaBoost also performed well, but Random Forest benefits from both **bootstrap sampling** and **random feature selection**, making it more robust.
+
+**Random Forest vs Bagging** 
+- Random Forest = Bagging + Random Feature Selection (at each split)
+- This decorrelates trees even further, improving generalization.
+- Choose Random Forest when features are highly correlated or dataset is complex.
+- Choose Bagging when you want to use strong base learners (not just decision trees).
+
+## Practical Considerations
+**Computational trade-offs between different ensemble methods**
+Majority Voting: Simple but limited to combining existing classifiers.  
+Bagging: Computationally expensive for many estimators, but parallelizable.  
+AdaBoost: Sequential (not parallelizable) and sensitive to noise, but efficient with weak learners.  
+Random Forest: More efficient than plain bagging with decision trees, but larger ensembles are resource-intensive.
+
+**Ensemble size effect the bias-variance tradeoff**
+- Larger ensembles reduce variance but increase computation.  
+- Diminishing returns: after a certain number of estimators, performance stabilizes.
+
+## Real-world scenarios
+- Majority Voting: When combining domain-specific models (e.g., medical expert systems).  
+- Bagging / Random Forest: High-variance learners, tabular datasets with mixed features.  
+- AdaBoost: Problems requiring interpretability with weak learners (e.g., spam detection, credit scoring).  
+- Random Forest: General-purpose, robust choice for most classification tasks.
